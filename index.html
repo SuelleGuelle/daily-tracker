@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101114">
+<title>DAILY – Level Up</title>
+<style>
+:root {
+  --bg:#101114; --panel:#191b20; --panel2:#22252c;
+  --text:#f4f4f5; --muted:#999da8; --accent:#b9e5a5;
+  --line:#30333b;
+}
+* {box-sizing:border-box}
+body {
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:Arial,sans-serif; padding:24px 16px 50px;
+}
+main {max-width:760px;margin:auto}
+header {margin-bottom:28px}
+.eyebrow {color:var(--accent);font-size:12px;letter-spacing:3px;font-weight:bold}
+h1 {font-size:38px;margin:9px 0 5px;letter-spacing:2px}
+.subtitle {color:var(--muted);font-size:14px}
+.date {margin-top:20px;color:var(--muted);font-size:14px}
+.progress-card,.section,.reflection,.result {
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:16px;padding:19px;margin-bottom:15px;
+}
+.progress-top {display:flex;justify-content:space-between;align-items:center}
+.progress-number {font-size:26px;font-weight:bold;color:var(--accent)}
+.track {height:8px;background:var(--panel2);border-radius:20px;margin-top:14px;overflow:hidden}
+.bar {height:100%;width:0;background:var(--accent);transition:width .2s}
+h2 {font-size:17px;margin:0 0 15px}
+.task {
+  display:flex;align-items:center;gap:12px;padding:12px 0;
+  border-bottom:1px solid var(--line);font-size:14px;
+}
+.task:last-child {border-bottom:0}
+.task input {width:18px;height:18px;accent-color:var(--accent);flex-shrink:0}
+.task input:checked + span {color:var(--muted);text-decoration:line-through}
+select,textarea {
+  width:100%;background:var(--panel2);border:1px solid var(--line);
+  color:var(--text);border-radius:10px;padding:12px;font:inherit;
+}
+textarea {min-height:110px;resize:vertical}
+label.small {display:block;color:var(--muted);font-size:13px;margin:14px 0 8px}
+button {
+  background:var(--accent);color:#152014;border:0;border-radius:12px;
+  padding:15px 20px;font-weight:bold;font-size:14px;cursor:pointer;width:100%;
+}
+button.secondary {background:var(--panel2);color:var(--text);margin-top:10px}
+.note {color:var(--muted);font-size:12px;line-height:1.6;margin-top:12px}
+footer {text-align:center;color:var(--muted);font-size:12px;margin-top:28px}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="eyebrow">YOUR PERSONAL DEVELOPMENT</div>
+  <h1>DAILY.</h1>
+  <div class="subtitle">Disziplin entsteht durch tägliche Entscheidungen.</div>
+  <div class="date" id="today"></div>
+</header>
+
+<div class="progress-card">
+  <div class="progress-top">
+    <span>Dein heutiger Fortschritt</span>
+    <span class="progress-number" id="percent">0%</span>
+  </div>
+  <div class="track"><div class="bar" id="bar"></div></div>
+  <div class="note" id="count">0 Aufgaben erledigt</div>
+</div>
+
+<div id="sections"></div>
+
+<div class="section">
+  <h2>🙏 Gebete</h2>
+  <label class="small" for="prayers">Wie viele Gebete hast du heute verrichtet?</label>
+  <select id="prayers">
+    <option value="0">0 von 5</option>
+    <option value="1">1 von 5</option>
+    <option value="2">2 von 5</option>
+    <option value="3">3 von 5</option>
+    <option value="4">4 von 5</option>
+    <option value="5">5 von 5</option>
+  </select>
+</div>
+
+<div class="section">
+  <h2>🧠 Selbstkontrolle</h2>
+  <label class="task"><input type="checkbox" class="taskbox"><span>No Goon – heute konsequent geblieben</span></label>
+  <label class="task"><input type="checkbox" class="taskbox"><span>Meine Lust und Impulse bewusst kontrolliert</span></label>
+</div>
+
+<div class="reflection">
+  <h2>Dein täglicher Rückblick</h2>
+  <label class="small" for="reflection">Was lief heute gut? Worauf bist du stolz?</label>
+  <textarea id="reflection" placeholder="Schreib ehrlich auf, was dich heute beschäftigt hat..."></textarea>
+  <label class="small" for="improve">Was hätte besser laufen können?</label>
+  <textarea id="improve" placeholder="Was möchtest du morgen anders machen?"></textarea>
+</div>
+
+<button onclick="saveDay()">HEUTIGEN TAG SPEICHERN</button>
+<button class="secondary" onclick="resetDay()">Neuen Tag starten</button>
+<div class="note" id="status"></div>
+
+<footer>DAILY. · Kleine Schritte. Große Entwicklung.</footer>
+</main>
+
+<script>
+const groups = [
+["⚽ BODY & FITNESS",[
+"Fußball, Sport oder Bewegung absolviert",
+"Krafttraining absolviert (wenn geplant)",
+"Ausreichend Protein und ausgewogen gegessen",
+"Genug Wasser getrunken"
+]],
+["✨ APPEARANCE & CARE",[
+"Morgendliche Skincare",
+"Abendliche Skincare",
+"Hygiene, Haare und gepflegtes Auftreten"
+]],
+["📚 DISCIPLINE & LEARNING",[
+"Ein Buch gelesen oder etwas Neues gelernt",
+"Handy bewusst genutzt und unnötige Zeit reduziert",
+"Etwas Produktives für meine Zukunft getan"
+]],
+["🧠 MENTAL STRENGTH",[
+"Meine Gedanken sortiert und reflektiert",
+"Mir bewusst Zeit für Erholung genommen",
+"Auf ausreichend Schlaf geachtet"
+]],
+["💰 FINANCES & INDEPENDENCE",[
+"Geld verdient, gespart oder Finanzen kontrolliert",
+"Einen Schritt in Richtung Auto oder Unabhängigkeit gemacht"
+]]
+];
+
+const sections = document.getElementById("sections");
+groups.forEach((group,i)=>{
+  const section=document.createElement("div");
+  section.className="section";
+  const heading=document.createElement("h2");
+  heading.textContent=group[0];
+  section.appendChild(heading);
+  group[1].forEach(task=>{
+    const label=document.createElement("label");
+    label.className="task";
+    const input=document.createElement("input");
+    input.type="checkbox";
+    input.className="taskbox";
+    const span=document.createElement("span");
+    span.textContent=task;
+    label.append(input,span);
+    section.appendChild(label);
+  });
+  sections.appendChild(section);
+});
+
+const today = new Date();
+document.getElementById("today").textContent =
+  today.toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+
+function updateProgress(){
+  const boxes=[...document.querySelectorAll(".taskbox")];
+  const done=boxes.filter(b=>b.checked).length;
+  const percent=Math.round(done/boxes.length*100);
+  document.getElementById("percent").textContent=percent+"%";
+  document.getElementById("bar").style.width=percent+"%";
+  document.getElementById("count").textContent=done+" von "+boxes.length+" Aufgaben erledigt";
+}
+document.addEventListener("change",e=>{
+  if(e.target.classList.contains("taskbox")) updateProgress();
+});
+function saveDay(){
+  const data={
+    date:today.toLocaleDateString("de-DE"),
+    tasks:[...document.querySelectorAll(".taskbox")].map(b=>b.checked),
+    prayers:document.getElementById("prayers").value,
+    reflection:document.getElementById("reflection").value,
+    improve:document.getElementById("improve").value
+  };
+  const all=JSON.parse(localStorage.getItem("dailyEntries")||"{}");
+  all[data.date]=data;
+  localStorage.setItem("dailyEntries",JSON.stringify(all));
+  document.getElementById("status").textContent="Dein Tag wurde auf diesem Gerät gespeichert.";
+}
+function resetDay(){
+  if(!confirm("Möchtest du die aktuelle Checkliste wirklich zurücksetzen?"))return;
+  document.querySelectorAll(".taskbox").forEach(b=>b.checked=false);
+  document.getElementById("prayers").value="0";
+  document.getElementById("reflection").value="";
+  document.getElementById("improve").value="";
+  updateProgress();
+  document.getElementById("status").textContent="";
+}
+updateProgress();
+</script>
+</body>
+</html>
