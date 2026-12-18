@@ -11,172 +11,569 @@
 
 <style>
 :root{
- --ink:#302012;--brown:#674322;--gold:#a47b3e;
- --green:#315c37;--paper:#d4bd8d;
+ --ink:#302012;
+ --brown:#674322;
+ --gold:#a47b3e;
+ --green:#315c37;
+ --paper:#d4bd8d;
 }
+
 *{box-sizing:border-box}
+
 body{
- margin:0;padding:25px 12px 60px;min-height:100vh;
- color:var(--ink);font-family:'IM Fell English',serif;
- background:radial-gradient(ellipse at center,#766044,#2b1d12 75%,#100b07);
+ margin:0;
+ padding:25px 12px 60px;
+ min-height:100vh;
+ color:var(--ink);
+ font-family:'IM Fell English',serif;
+ background:
+ radial-gradient(ellipse at center,#766044,#2b1d12 75%,#100b07);
 }
+
 body:before{
- content:"";position:fixed;inset:0;pointer-events:none;z-index:20;
+ content:"";
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:20;
  opacity:.15;
  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
+
+/* DAS ALTE GRIMOIRE */
+
 .book{
- max-width:1100px;margin:auto;position:relative;overflow:hidden;
- padding:clamp(18px,4vw,48px);
+ max-width:1250px;
+ margin:auto;
+ position:relative;
+ overflow:hidden;
+ padding:clamp(22px,4vw,48px);
  background:
- radial-gradient(ellipse at 10% 12%,#f4e3bd99,transparent 35%),
- radial-gradient(ellipse at 90% 90%,#68421e55,transparent 40%),
- repeating-linear-gradient(3deg,transparent 0px,transparent 5px,#72502a0b 6px),
- linear-gradient(110deg,#b99c6b,#e2cca0 20%,#eadbb7 50%,#d1b88a);
- border:10px double #694725;
- outline:2px solid #160f09;
- box-shadow:0 25px 80px #080503,inset 0 0 65px #69451e66;
+ radial-gradient(ellipse at 12% 18%,#fff0c966,transparent 30%),
+ radial-gradient(ellipse at 85% 78%,#68401e66,transparent 35%),
+ radial-gradient(ellipse at 50% 50%,#fff4d055,transparent 65%),
+ repeating-linear-gradient(0deg,transparent 0px,transparent 7px,#75502b12 8px),
+ linear-gradient(90deg,#a98a5c,#e6d2a7 13%,#dfc99d 48%,#b99a69 50%,#e5d0a4 53%,#d7bf91 88%,#9d7c50);
+ border:12px ridge #604020;
+ border-radius:5px 12px 9px 5px;
+ box-shadow:
+ 0 35px 90px #080503,
+ inset 0 0 55px #4d2e1655,
+ inset 12px 0 20px #50351d55,
+ inset -12px 0 20px #50351d55;
 }
+
 .book:before{
- content:"";position:absolute;inset:12px;border:1px solid #79552c88;
- pointer-events:none;z-index:2;
+ content:"";
+ position:absolute;
+ inset:14px;
+ border:2px solid #79552c88;
+ box-shadow:inset 0 0 30px #78502b22;
+ pointer-events:none;
+ z-index:2;
 }
+
 .book:after{
- content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;
- background:linear-gradient(90deg,#65432233,#fff3d055,#65432233);
- box-shadow:0 0 15px #52371e33;pointer-events:none;
+ content:"";
+ position:absolute;
+ left:50%;
+ top:0;
+ bottom:0;
+ width:9px;
+ background:linear-gradient(90deg,#50351d88,#f2dfb155,#76502b88);
+ box-shadow:0 0 25px #3a241344;
+ pointer-events:none;
 }
-.corner{position:absolute;width:38px;height:38px;border:2px solid #79572f;z-index:3;opacity:.7}
+
+.corner{
+ position:absolute;
+ width:38px;
+ height:38px;
+ border:2px solid #79572f;
+ z-index:3;
+ opacity:.7;
+}
 .tl{top:17px;left:17px;border-right:0;border-bottom:0}
 .tr{top:17px;right:17px;border-left:0;border-bottom:0}
 .bl{bottom:17px;left:17px;border-right:0;border-top:0}
 .br{bottom:17px;right:17px;border-left:0;border-top:0}
 
-header{text-align:center;position:relative;padding:10px 0 20px;z-index:3}
-.seal{font-family:'Uncial Antiqua';font-size:38px;color:#684626}
-.edition{font-family:'Cinzel';font-size:10px;letter-spacing:3px;color:#76532f}
-.brand{font-family:'Cinzel';font-size:clamp(38px,8vw,65px);font-weight:800;letter-spacing:7px;margin:5px}
+/* KOPFBEREICH */
+
+header{
+ text-align:center;
+ position:relative;
+ padding:10px 0 20px;
+ z-index:3;
+}
+
+.seal{
+ font-family:'Uncial Antiqua';
+ font-size:38px;
+ color:#684626;
+}
+
+.edition{
+ font-family:'Cinzel';
+ font-size:10px;
+ letter-spacing:3px;
+ color:#76532f;
+}
+
+.brand{
+ font-family:'Uncial Antiqua';
+ font-size:clamp(38px,8vw,65px);
+ font-weight:800;
+ letter-spacing:5px;
+ margin:5px;
+}
+
 .brand span{color:#315c37}
-.subtitle{font-style:italic;font-size:18px;color:#634d34}
-.date{margin-top:13px;color:#745b3b}
-.divider{display:flex;align-items:center;gap:12px;color:#77532f;margin:18px 0}
-.divider:before,.divider:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#79572f)}
+
+.subtitle{
+ font-style:italic;
+ font-size:18px;
+ color:#634d34;
+}
+
+.date{
+ margin-top:13px;
+ color:#745b3b;
+}
+
+.divider{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ color:#77532f;
+ margin:18px 0;
+}
+
+.divider:before,.divider:after{
+ content:"";
+ height:1px;
+ flex:1;
+ background:linear-gradient(90deg,transparent,#79572f);
+}
+
 .divider:after{transform:scaleX(-1)}
 
+/* ASTA UND YUNO */
+
 .heroes{
- display:grid;grid-template-columns:1fr 1fr;gap:15px;
- align-items:end;position:relative;margin:0 auto 20px;
- max-width:760px;z-index:1;
+ position:relative;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:15px;
+ align-items:end;
+ width:100%;
+ height:420px;
+ margin:0 auto 25px;
+ max-width:1000px;
+ z-index:3;
 }
+
 .hero{
- position:relative;min-height:240px;display:flex;
- align-items:flex-end;justify-content:center;text-align:center;
+ position:relative;
+ min-height:0;
+ height:380px;
+ display:flex;
+ align-items:flex-end;
+ justify-content:center;
+ text-align:center;
 }
+
 .hero img{
- max-height:310px;max-width:100%;width:auto;object-fit:contain;
- filter:drop-shadow(0 10px 9px #24170c88);
+ max-height:365px;
+ max-width:100%;
+ width:auto;
+ object-fit:contain;
+ filter:drop-shadow(0 12px 12px #29180b99);
  animation:float 4s ease-in-out infinite;
  transition:transform .35s,filter .35s;
  cursor:pointer;
 }
+
 .hero.yuno img{animation-delay:-2s}
-.hero img:hover{transform:scale(1.06) translateY(-8px)}
-.hero.energized img{filter:drop-shadow(0 0 18px #b33a20) drop-shadow(0 10px 9px #24170c88)}
-.hero.yuno.energized img{filter:drop-shadow(0 0 20px #5caa65) drop-shadow(0 10px 9px #24170c88)}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
-.hero-name{
- position:absolute;bottom:-5px;left:0;right:0;
- font-family:'Cinzel';font-weight:bold;letter-spacing:4px;
- color:#5b351d;text-shadow:0 1px #f4e1b9;
+
+.hero img:hover{
+ transform:scale(1.06) translateY(-8px);
 }
+
+@keyframes float{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-13px)}
+}
+
 .hero.asta:before,.hero.yuno:before{
- content:"";position:absolute;width:75%;height:65%;
- bottom:20px;left:12%;border-radius:50%;
- filter:blur(28px);opacity:.28;z-index:-1;
+ content:"";
+ position:absolute;
+ width:75%;
+ height:65%;
+ bottom:20px;
+ left:12%;
+ border-radius:50%;
+ filter:blur(28px);
+ opacity:.28;
+ z-index:-1;
 }
+
 .hero.asta:before{background:#a8321e}
 .hero.yuno:before{background:#3a9d55}
+
+.hero.asta img{
+ filter:drop-shadow(0 12px 12px #29180b99);
+}
+
+.hero.yuno img{
+ filter:drop-shadow(0 12px 12px #29180b99);
+}
+
+.hero.energized img{
+ filter:drop-shadow(0 0 18px #b33a20) drop-shadow(0 10px 9px #24170c88);
+}
+
+.hero.yuno.energized img{
+ filter:drop-shadow(0 0 20px #5caa65) drop-shadow(0 10px 9px #24170c88);
+}
+
+.hero-name{
+ position:absolute;
+ bottom:-2px;
+ left:0;
+ right:0;
+ font-family:'Cinzel';
+ font-weight:bold;
+ font-size:14px;
+ letter-spacing:4px;
+ color:#5b351d;
+ text-shadow:0 1px #f4e1b9;
+}
+
 .hero-dialogue{
- grid-column:1/-1;text-align:center;min-height:54px;
- padding:12px 16px;border:1px solid #815b3280;
- background:#f0dfb788;font-style:italic;font-size:17px;
+ grid-column:1/-1;
+ text-align:center;
+ min-height:58px;
+ padding:12px 16px;
+ border:1px solid #815b3280;
+ background:#f0dfb788;
+ font-style:italic;
+ font-size:17px;
  box-shadow:inset 0 0 14px #65432122;
 }
-.hero-dialogue strong{font-family:'Cinzel';font-size:11px;display:block;margin-bottom:5px;letter-spacing:2px}
+
+.hero-dialogue strong{
+ font-family:'Cinzel';
+ font-size:11px;
+ display:block;
+ margin-bottom:5px;
+ letter-spacing:2px;
+}
+
+/* KAPITEL UND AUFGABEN */
 
 .chapter{
- border:1px solid #79552c88;
- background:linear-gradient(120deg,#f7e8c655,#b9966022);
- padding:19px;margin-bottom:17px;
- box-shadow:inset 0 0 22px #69471e18;
+ border:1px solid #79552c99;
+ background:
+ radial-gradient(ellipse at 15% 15%,#fff2d022,transparent 50%),
+ #e8d5ae66;
+ padding:19px;
+ margin-bottom:20px;
+ box-shadow:
+ inset 0 0 25px #68451e22,
+ 0 3px 8px #53371d18;
  position:relative;
+ z-index:3;
 }
-.chapter-title{font-family:'Cinzel';font-weight:700;font-size:14px;letter-spacing:1.5px;margin:0 0 5px}
-.chapter-sub{font-size:14px;color:#80694b;font-style:italic;margin-bottom:15px}
-.progress-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.percent{font-family:'Cinzel';font-size:28px;font-weight:bold;color:var(--green)}
-.track{height:12px;background:#65432130;border:1px solid #65432166;margin:13px 0;overflow:hidden}
-.bar{height:100%;width:0;background:linear-gradient(90deg,#24452a,#76a45b);transition:width .6s;box-shadow:0 0 12px #315c3788}
-.level-row{display:flex;justify-content:space-between;gap:10px;font-size:13px}
-.level{font-family:'Cinzel';color:#315c78;font-weight:bold}
-.xp{color:#315c37;font-weight:bold}
-.section-head{display:flex;align-items:center;gap:13px;border-bottom:1px solid #76532f55;padding-bottom:12px;margin-bottom:10px}
-.icon{font-size:25px;color:#6b4828;width:38px;text-align:center}
-.section-title{font-family:'Cinzel';font-size:13px;font-weight:700;letter-spacing:1px}
-.section-sub{font-size:13px;color:#80694b;font-style:italic;margin-top:3px}
-.task{display:flex;align-items:center;gap:13px;padding:12px 6px;border-bottom:1px dotted #76532f55;cursor:pointer}
+
+.chapter-title{
+ font-family:'Uncial Antiqua';
+ font-weight:700;
+ font-size:14px;
+ letter-spacing:1px;
+ margin:0 0 5px;
+}
+
+.chapter-sub{
+ font-size:14px;
+ color:#80694b;
+ font-style:italic;
+ margin-bottom:15px;
+}
+
+.progress-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+}
+
+.percent{
+ font-family:'Cinzel';
+ font-size:28px;
+ font-weight:bold;
+ color:var(--green);
+}
+
+.track{
+ height:12px;
+ background:#65432130;
+ border:1px solid #65432166;
+ margin:13px 0;
+ overflow:hidden;
+}
+
+.bar{
+ height:100%;
+ width:0;
+ background:linear-gradient(90deg,#24452a,#76a45b);
+ transition:width .6s;
+ box-shadow:0 0 12px #315c3788;
+}
+
+.level-row{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ font-size:13px;
+}
+
+.level{
+ font-family:'Cinzel';
+ color:#315c78;
+ font-weight:bold;
+}
+
+.xp{
+ color:#315c37;
+ font-weight:bold;
+}
+
+.section-head{
+ display:flex;
+ align-items:center;
+ gap:13px;
+ border-bottom:1px solid #76532f55;
+ padding-bottom:12px;
+ margin-bottom:10px;
+}
+
+.icon{
+ font-size:25px;
+ color:#6b4828;
+ width:38px;
+ text-align:center;
+}
+
+.section-title{
+ font-family:'Uncial Antiqua';
+ font-size:13px;
+ font-weight:700;
+ letter-spacing:1px;
+}
+
+.section-sub{
+ font-size:13px;
+ color:#80694b;
+ font-style:italic;
+ margin-top:3px;
+}
+
+.task{
+ display:flex;
+ align-items:center;
+ gap:13px;
+ padding:12px 6px;
+ border-bottom:1px dotted #76532f55;
+ cursor:pointer;
+}
+
 .task:last-child{border:0}
 .task:hover{background:#fff2d522}
+
 .task input{
- appearance:none;width:19px;height:19px;flex-shrink:0;
- border:1.5px solid #73502d;background:#ffffff22;
- cursor:pointer;position:relative;transform:rotate(45deg);
+ appearance:none;
+ width:19px;
+ height:19px;
+ flex-shrink:0;
+ border:1.5px solid #73502d;
+ background:#ffffff22;
+ cursor:pointer;
+ position:relative;
+ transform:rotate(45deg);
 }
-.task input:checked{background:#315c37;border-color:#24472c;box-shadow:0 0 9px #315c3788}
+
+.task input:checked{
+ background:#315c37;
+ border-color:#24472c;
+ box-shadow:0 0 9px #315c3788;
+}
+
 .task input:checked:after{
- content:"✦";position:absolute;inset:0;display:grid;place-items:center;
- color:#f2e3bf;font-size:14px;transform:rotate(-45deg);
+ content:"✦";
+ position:absolute;
+ inset:0;
+ display:grid;
+ place-items:center;
+ color:#f2e3bf;
+ font-size:14px;
+ transform:rotate(-45deg);
 }
-.task span{font-size:17px}
-.task input:checked+span{color:#85745b;text-decoration:line-through}
+
+.task span{
+ font-family:'IM Fell English',serif;
+ font-size:18px;
+ letter-spacing:.2px;
+}
+
+.task input:checked+span{
+ color:#85745b;
+ text-decoration:line-through;
+}
+
 select,textarea{
- width:100%;background:#fff5dd77;border:1px solid #76532f88;
- color:var(--ink);padding:12px;font-family:'IM Fell English';font-size:16px;
- outline:none;border-radius:2px;
+ width:100%;
+ background:#fff5dd77;
+ border:1px solid #76532f88;
+ color:var(--ink);
+ padding:12px;
+ font-family:'IM Fell English';
+ font-size:16px;
+ outline:none;
+ border-radius:2px;
 }
-textarea{min-height:90px;resize:vertical}
-.small{display:block;font-size:14px;color:#80694b;margin:13px 0 7px}
+
+textarea{
+ min-height:90px;
+ resize:vertical;
+}
+
+.small{
+ display:block;
+ font-size:14px;
+ color:#80694b;
+ margin:13px 0 7px;
+}
+
 button{
- width:100%;padding:15px;margin-top:10px;border:1px solid #604325;
- font-family:'Cinzel';font-weight:700;letter-spacing:1.5px;
- font-size:12px;cursor:pointer;transition:.2s;
+ width:100%;
+ padding:15px;
+ margin-top:10px;
+ border:1px solid #604325;
+ font-family:'Cinzel';
+ font-weight:700;
+ letter-spacing:1.5px;
+ font-size:12px;
+ cursor:pointer;
+ transition:.2s;
 }
-button:hover{filter:brightness(1.12);transform:translateY(-2px)}
-.save{background:#315c37;color:#f2e5c4}
-.reset,.sound{background:#76532f22;color:#513820}
-.note{font-size:12px;color:#79664b;line-height:1.6;margin-top:13px}
-footer{text-align:center;margin-top:27px;font-family:'Cinzel';font-size:10px;letter-spacing:2px;color:#80613e}
+
+button:hover{
+ filter:brightness(1.12);
+ transform:translateY(-2px);
+}
+
+.save{
+ background:#315c37;
+ color:#f2e5c4;
+}
+
+.reset,.sound{
+ background:#76532f22;
+ color:#513820;
+}
+
+.note{
+ font-size:12px;
+ color:#79664b;
+ line-height:1.6;
+ margin-top:13px;
+}
+
+footer{
+ text-align:center;
+ margin-top:27px;
+ font-family:'Cinzel';
+ font-size:10px;
+ letter-spacing:2px;
+ color:#80613e;
+}
+
+/* BENACHRICHTIGUNGEN UND EFFEKTE */
+
 .toast{
- position:fixed;bottom:25px;left:50%;transform:translate(-50%,25px);
- opacity:0;pointer-events:none;z-index:30;background:#29462e;color:#f3e5c4;
- border:1px solid #c5aa70;padding:13px 22px;font-family:'Cinzel';
- font-size:12px;box-shadow:0 5px 25px #120e09;transition:.3s;text-align:center;
- width:max-content;max-width:90%;
+ position:fixed;
+ bottom:25px;
+ left:50%;
+ transform:translate(-50%,25px);
+ opacity:0;
+ pointer-events:none;
+ z-index:30;
+ background:#29462e;
+ color:#f3e5c4;
+ border:1px solid #c5aa70;
+ padding:13px 22px;
+ font-family:'Cinzel';
+ font-size:12px;
+ box-shadow:0 5px 25px #120e09;
+ transition:.3s;
+ text-align:center;
+ width:max-content;
+ max-width:90%;
 }
-.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.toast.show{
+ opacity:1;
+ transform:translate(-50%,0);
+}
+
 .magic-flash{animation:flash .8s ease}
-@keyframes flash{0%{filter:brightness(1)}35%{filter:brightness(1.8)}100%{filter:brightness(1)}}
+
+@keyframes flash{
+ 0%{filter:brightness(1)}
+ 35%{filter:brightness(1.8)}
+ 100%{filter:brightness(1)}
+}
+
+/* MOBILE */
+
 @media(max-width:600px){
  body{padding:8px 4px 30px}
- .book{padding:24px 14px;border-width:5px}
+
+ .book{
+  padding:24px 14px;
+  border-width:5px;
+ }
+
  .chapter{padding:14px}
- .hero{min-height:175px}
- .hero img{max-height:210px}
- .hero-name{font-size:12px}
+
+ .hero{height:210px}
+
+ .hero img{max-height:195px}
+
+ .hero-name{
+  font-size:11px;
+  letter-spacing:2px;
+ }
+
  .task span{font-size:15px}
+
  .brand{letter-spacing:4px}
+
  .book:after{opacity:.3}
+
+ .heroes{
+  height:auto;
+  gap:5px;
+  margin-bottom:20px;
+ }
+
+ .hero-dialogue{
+  min-height:58px;
+  font-size:15px;
+ }
 }
+
 </style>
 </head>
 
@@ -184,8 +581,10 @@ footer{text-align:center;margin-top:27px;font-family:'Cinzel';font-size:10px;let
 <div class="toast" id="toast">✦ QUEST COMPLETED ✦</div>
 
 <main class="book">
-<div class="corner tl"></div><div class="corner tr"></div>
-<div class="corner bl"></div><div class="corner br"></div>
+<div class="corner tl"></div>
+<div class="corner tr"></div>
+<div class="corner bl"></div>
+<div class="corner br"></div>
 
 <header>
  <div class="seal">✥</div>
@@ -204,12 +603,14 @@ footer{text-align:center;margin-top:27px;font-family:'Cinzel';font-size:10px;let
        onerror="this.style.display='none'">
   <div class="hero-name">ASTA · ANTI MAGIC</div>
  </div>
+
  <div class="hero yuno" id="yuno">
   <img src="https://www.bclover.jp/assets/img/character/full/main/yuno.png"
        alt="Yuno aus Black Clover"
        onerror="this.style.display='none'">
   <div class="hero-name">YUNO · WIND MAGIC</div>
  </div>
+
  <div class="hero-dialogue" id="dialogue">
   <strong>THE RIVALRY OF TWO MAGES</strong>
   „Jeder Tag ist eine neue Chance, stärker zu werden.“
@@ -224,12 +625,19 @@ footer{text-align:center;margin-top:27px;font-family:'Cinzel';font-size:10px;let
   </div>
   <div class="percent" id="percent">0%</div>
  </div>
- <div class="track"><div class="bar" id="bar"></div></div>
+
+ <div class="track">
+  <div class="bar" id="bar"></div>
+ </div>
+
  <div class="level-row">
   <div class="level" id="level">LEVEL 01 · BEGINNER</div>
   <div class="xp" id="xp">0 XP</div>
  </div>
- <div class="note" id="nextLevel">Jede erledigte Aufgabe bringt dich näher an dein nächstes Level.</div>
+
+ <div class="note" id="nextLevel">
+  Jede erledigte Aufgabe bringt dich näher an dein nächstes Level.
+ </div>
 </section>
 
 <div id="sections"></div>
@@ -237,196 +645,333 @@ footer{text-align:center;margin-top:27px;font-family:'Cinzel';font-size:10px;let
 <section class="chapter">
  <div class="section-head">
   <div class="icon">✥</div>
-  <div><div class="section-title">SPIRITUAL DISCIPLINE</div>
-  <div class="section-sub">Strength begins within.</div></div>
+  <div>
+   <div class="section-title">SPIRITUAL DISCIPLINE</div>
+   <div class="section-sub">Strength begins within.</div>
+  </div>
  </div>
+
  <label class="small" for="prayers">Gebete heute</label>
  <select id="prayers">
-  <option value="0">0 von 5</option><option value="1">1 von 5</option>
-  <option value="2">2 von 5</option><option value="3">3 von 5</option>
-  <option value="4">4 von 5</option><option value="5">5 von 5</option>
+  <option value="0">0 von 5</option>
+  <option value="1">1 von 5</option>
+  <option value="2">2 von 5</option>
+  <option value="3">3 von 5</option>
+  <option value="4">4 von 5</option>
+  <option value="5">5 von 5</option>
  </select>
 </section>
 
 <section class="chapter">
  <div class="section-head">
   <div class="icon">⚔</div>
-  <div><div class="section-title">THE TRIAL OF SELF-CONTROL</div>
-  <div class="section-sub">Master yourself before anything else.</div></div>
+  <div>
+   <div class="section-title">THE TRIAL OF SELF-CONTROL</div>
+   <div class="section-sub">Master yourself before anything else.</div>
+  </div>
  </div>
- <label class="task"><input type="checkbox" class="taskbox"><span>No Goon – heute konsequent geblieben</span></label>
- <label class="task"><input type="checkbox" class="taskbox"><span>Meine Impulse bewusst kontrolliert</span></label>
+
+ <label class="task">
+  <input type="checkbox" class="taskbox">
+  <span>No Goon – heute konsequent geblieben</span>
+ </label>
+
+ <label class="task">
+  <input type="checkbox" class="taskbox">
+  <span>Meine Impulse bewusst kontrolliert</span>
+ </label>
 </section>
 
 <section class="chapter">
  <div class="section-head">
   <div class="icon">📜</div>
-  <div><div class="section-title">THE EVENING CHRONICLE</div>
-  <div class="section-sub">Write the story of your day.</div></div>
+  <div>
+   <div class="section-title">THE EVENING CHRONICLE</div>
+   <div class="section-sub">Write the story of your day.</div>
+  </div>
  </div>
+
  <label class="small" for="reflection">Worauf bin ich heute stolz?</label>
  <textarea id="reflection" placeholder="Schreibe deine heutigen Erfolge nieder..."></textarea>
+
  <label class="small" for="improve">Was kann ich morgen besser machen?</label>
  <textarea id="improve" placeholder="Welche Lektion nehme ich aus diesem Tag mit?"></textarea>
 </section>
 
 <div class="divider"><span>✥</span></div>
+
 <button class="save" onclick="saveDay()">✦ SEAL TODAY'S PROGRESS ✦</button>
 <button class="sound" id="soundToggle" onclick="toggleSound()">SOUND EFFECTS: ON</button>
 <button class="reset" onclick="resetDay()">RESET TODAY'S QUESTS</button>
+
 <div class="note" id="status">
  Dein Grimoire speichert deine Einträge lokal auf diesem Gerät.
  Die Synchronisierung zwischen Geräten wird separat eingerichtet.
 </div>
+
 <footer>✦ DAILY · YOUR STORY IS STILL BEING WRITTEN ✦</footer>
 </main>
 
 <script>
 const groups=[
- {icon:"⚔",title:"BODY & FITNESS",sub:"Forge your physical strength.",tasks:[
-  "Fußball, Sport oder Bewegung absolviert",
-  "Krafttraining absolviert (wenn geplant)",
-  "Ausreichend Protein und ausgewogen gegessen",
-  "Genug Wasser getrunken"
- ]},
- {icon:"✧",title:"APPEARANCE & CARE",sub:"Respect the body you live in.",tasks:[
-  "Morgendliche Skincare","Abendliche Skincare",
-  "Hygiene, Haare und gepflegtes Auftreten"
- ]},
- {icon:"📖",title:"MIND & KNOWLEDGE",sub:"Knowledge is a weapon.",tasks:[
-  "Ein Buch gelesen oder etwas Neues gelernt",
-  "Handy bewusst genutzt und unnötige Zeit reduziert",
-  "Etwas Produktives für meine Zukunft getan"
- ]},
- {icon:"♜",title:"MENTAL STRENGTH",sub:"A strong mind never stops growing.",tasks:[
-  "Meine Gedanken sortiert und reflektiert",
-  "Mir bewusst Zeit für Erholung genommen",
-  "Auf ausreichend Schlaf geachtet"
- ]},
- {icon:"◈",title:"FINANCES & FREEDOM",sub:"Build your own independence.",tasks:[
-  "Geld verdient, gespart oder Finanzen kontrolliert",
-  "Einen Schritt in Richtung Auto oder Unabhängigkeit gemacht"
- ]}
+ {
+  icon:"⚔",
+  title:"BODY & FITNESS",
+  sub:"Forge your physical strength.",
+  tasks:[
+   "Fußball, Sport oder Bewegung absolviert",
+   "Krafttraining absolviert (wenn geplant)",
+   "Ausreichend Protein und ausgewogen gegessen",
+   "Genug Wasser getrunken"
+  ]
+ },
+ {
+  icon:"✧",
+  title:"APPEARANCE & CARE",
+  sub:"Respect the body you live in.",
+  tasks:[
+   "Morgendliche Skincare",
+   "Abendliche Skincare",
+   "Hygiene, Haare und gepflegtes Auftreten"
+  ]
+ },
+ {
+  icon:"📖",
+  title:"MIND & KNOWLEDGE",
+  sub:"Knowledge is a weapon.",
+  tasks:[
+   "Ein Buch gelesen oder etwas Neues gelernt",
+   "Handy bewusst genutzt und unnötige Zeit reduziert",
+   "Etwas Produktives für meine Zukunft getan"
+  ]
+ },
+ {
+  icon:"♜",
+  title:"MENTAL STRENGTH",
+  sub:"A strong mind never stops growing.",
+  tasks:[
+   "Meine Gedanken sortiert und reflektiert",
+   "Mir bewusst Zeit für Erholung genommen",
+   "Auf ausreichend Schlaf geachtet"
+  ]
+ },
+ {
+  icon:"◈",
+  title:"FINANCES & FREEDOM",
+  sub:"Build your own independence.",
+  tasks:[
+   "Geld verdient, gespart oder Finanzen kontrolliert",
+   "Einen Schritt in Richtung Auto oder Unabhängigkeit gemacht"
+  ]
+ }
 ];
 
 const sections=document.getElementById("sections");
+
 groups.forEach(group=>{
  const section=document.createElement("section");
  section.className="chapter";
+
  const head=document.createElement("div");
  head.className="section-head";
- head.innerHTML=`<div class="icon">${group.icon}</div>
- <div><div class="section-title">${group.title}</div>
- <div class="section-sub">${group.sub}</div></div>`;
+ head.innerHTML=`
+  <div class="icon">${group.icon}</div>
+  <div>
+   <div class="section-title">${group.title}</div>
+   <div class="section-sub">${group.sub}</div>
+  </div>
+ `;
  section.appendChild(head);
+
  group.tasks.forEach(task=>{
   const label=document.createElement("label");
   label.className="task";
+
   const input=document.createElement("input");
-  input.type="checkbox";input.className="taskbox";
+  input.type="checkbox";
+  input.className="taskbox";
+
   const span=document.createElement("span");
   span.textContent=task;
-  label.append(input,span);section.appendChild(label);
+
+  label.append(input,span);
+  section.appendChild(label);
  });
+
  sections.appendChild(section);
 });
 
 const boxes=[...document.querySelectorAll(".taskbox")];
 const total=boxes.length+2;
+
 const today=new Date();
-const dateKey=today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0")+"-"+String(today.getDate()).padStart(2,"0");
+const dateKey=
+ today.getFullYear()+"-"+
+ String(today.getMonth()+1).padStart(2,"0")+"-"+
+ String(today.getDate()).padStart(2,"0");
 
 document.getElementById("today").textContent=
- today.toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+ today.toLocaleDateString("de-DE",{
+  weekday:"long",
+  day:"numeric",
+  month:"long",
+  year:"numeric"
+});
 
-let soundOn=true,audioContext=null;
-let milestone50=false,milestone100=false;
+let soundOn=true;
+let audioContext=null;
+let milestone50=false;
+let milestone100=false;
 
 function audio(){
- if(!audioContext)audioContext=new(window.AudioContext||window.webkitAudioContext)();
+ if(!audioContext){
+  audioContext=new(window.AudioContext||window.webkitAudioContext)();
+ }
  if(audioContext.state==="suspended")audioContext.resume();
  return audioContext;
 }
+
 function playTone(freq,duration,type="sine",volume=.1){
  if(!soundOn)return;
+
  try{
-  const ctx=audio(),osc=ctx.createOscillator(),gain=ctx.createGain();
-  osc.type=type;osc.frequency.setValueAtTime(freq,ctx.currentTime);
-  osc.frequency.exponentialRampToValueAtTime(Math.max(80,freq*.45),ctx.currentTime+duration);
+  const ctx=audio();
+  const osc=ctx.createOscillator();
+  const gain=ctx.createGain();
+
+  osc.type=type;
+  osc.frequency.setValueAtTime(freq,ctx.currentTime);
+  osc.frequency.exponentialRampToValueAtTime(
+   Math.max(80,freq*.45),
+   ctx.currentTime+duration
+  );
+
   gain.gain.setValueAtTime(volume,ctx.currentTime);
-  gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+duration);
-  osc.connect(gain);gain.connect(ctx.destination);
-  osc.start();osc.stop(ctx.currentTime+duration);
+  gain.gain.exponentialRampToValueAtTime(
+   .001,
+   ctx.currentTime+duration
+  );
+
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start();
+  osc.stop(ctx.currentTime+duration);
  }catch(e){}
 }
+
 function playSword(){
  if(!soundOn)return;
  playTone(1100,.22,"sawtooth",.08);
  setTimeout(()=>playTone(300,.18,"triangle",.1),50);
 }
-function playWind(){playTone(650,.35,"sine",.1)}
-function playMagic(){
- [440,660,880].forEach((f,i)=>setTimeout(()=>playTone(f,.4,"sine",.1),i*100));
+
+function playWind(){
+ playTone(650,.35,"sine",.1);
 }
+
+function playMagic(){
+ [440,660,880].forEach((f,i)=>{
+  setTimeout(()=>playTone(f,.4,"sine",.1),i*100);
+ });
+}
+
 function toggleSound(){
  soundOn=!soundOn;
- document.getElementById("soundToggle").textContent="SOUND EFFECTS: "+(soundOn?"ON":"OFF");
+ document.getElementById("soundToggle").textContent=
+  "SOUND EFFECTS: "+(soundOn?"ON":"OFF");
  if(soundOn)playMagic();
 }
+
 function showToast(message){
  const toast=document.getElementById("toast");
- toast.textContent=message;toast.classList.add("show");
+ toast.textContent=message;
+ toast.classList.add("show");
  setTimeout(()=>toast.classList.remove("show"),2200);
 }
 
 const dialogue=document.getElementById("dialogue");
+
 function speak(who,message){
- dialogue.innerHTML=`<strong>${who}</strong>${message}`;
+ dialogue.innerHTML=`
+  <strong>${who}</strong>
+  ${message}
+ `;
  dialogue.classList.remove("magic-flash");
  void dialogue.offsetWidth;
  dialogue.classList.add("magic-flash");
 }
+
 function update(){
  const done=boxes.filter(b=>b.checked).length;
  const percent=Math.round(done/total*100);
  const xp=done*25;
  const level=Math.floor(xp/100)+1;
  const next=level*100-xp;
- const names=["BEGINNER","APPRENTICE","WARRIOR","KNIGHT","ELITE","MASTER"];
+
+ const names=[
+  "BEGINNER",
+  "APPRENTICE",
+  "WARRIOR",
+  "KNIGHT",
+  "ELITE",
+  "MASTER"
+ ];
+
  const rank=names[Math.min(level-1,names.length-1)];
 
  document.getElementById("percent").textContent=percent+"%";
  document.getElementById("bar").style.width=percent+"%";
- document.getElementById("count").textContent=done+" von "+total+" Aufgaben abgeschlossen";
+ document.getElementById("count").textContent=
+  done+" von "+total+" Aufgaben abgeschlossen";
  document.getElementById("xp").textContent=xp+" XP";
- document.getElementById("level").textContent="LEVEL "+String(level).padStart(2,"0")+" · "+rank;
- document.getElementById("nextLevel").textContent=next+" XP bis zum nächsten Level";
+ document.getElementById("level").textContent=
+  "LEVEL "+String(level).padStart(2,"0")+" · "+rank;
+ document.getElementById("nextLevel").textContent=
+  next+" XP bis zum nächsten Level";
 
- // Meilensteine nur einmal pro Tagesaufruf auslösen
  if(percent>=50&&!milestone50){
   milestone50=true;
   document.getElementById("asta").classList.add("energized");
-  speak("ASTA · 50 %","„Nicht schlecht! Aber wir sind noch lange nicht fertig. Gib alles!“");
-  playMagic();showToast("⚔ 50 % · HALBZEIT ERREICHT!");
+  speak(
+   "ASTA · 50 %",
+   "„Nicht schlecht! Aber wir sind noch lange nicht fertig. Gib alles!“"
+  );
+  playMagic();
+  showToast("⚔ 50 % · HALBZEIT ERREICHT!");
  }
+
  if(percent>=100&&!milestone100){
   milestone100=true;
   document.getElementById("asta").classList.add("energized");
   document.getElementById("yuno").classList.add("energized");
-  speak("ASTA & YUNO · 100 %","„Du hast es geschafft! Morgen werden wir noch stärker.“");
-  playMagic();showToast("✦ 100 % · GRIMOIRE COMPLETE!");
+
+  speak(
+   "ASTA & YUNO · 100 %",
+   "„Du hast es geschafft! Morgen werden wir noch stärker.“"
+  );
+
+  playMagic();
+  showToast("✦ 100 % · GRIMOIRE COMPLETE!");
  }
+
  if(percent<50){
   document.getElementById("asta").classList.remove("energized");
  }
+
  if(percent<100){
   document.getElementById("yuno").classList.remove("energized");
  }
 }
+
 boxes.forEach(box=>{
  box.addEventListener("change",()=>{
-  if(box.checked){playSword();showToast("⚔ QUEST COMPLETED");}
-  else{playWind();showToast("✧ QUEST RELEASED");}
+  if(box.checked){
+   playSword();
+   showToast("⚔ QUEST COMPLETED");
+  }else{
+   playWind();
+   showToast("✧ QUEST RELEASED");
+  }
   update();
  });
 });
@@ -438,37 +983,57 @@ function saveDay(){
   reflection:document.getElementById("reflection").value,
   improve:document.getElementById("improve").value
  };
+
  const all=JSON.parse(localStorage.getItem("dailyEntries")||"{}");
  all[dateKey]=data;
  localStorage.setItem("dailyEntries",JSON.stringify(all));
+
  document.getElementById("status").textContent=
   "✦ Dein heutiger Eintrag wurde in deinem Browser versiegelt.";
- playMagic();showToast("✦ GRIMOIRE SEALED ✦");
+
+ playMagic();
+ showToast("✦ GRIMOIRE SEALED ✦");
 }
+
 function loadDay(){
  const all=JSON.parse(localStorage.getItem("dailyEntries")||"{}");
  const data=all[dateKey];
+
  if(!data)return;
- boxes.forEach((box,i)=>box.checked=!!(data.tasks||[])[i]);
+
+ boxes.forEach((box,i)=>{
+  box.checked=!!(data.tasks||[])[i];
+ });
+
  document.getElementById("prayers").value=data.prayers||"0";
  document.getElementById("reflection").value=data.reflection||"";
  document.getElementById("improve").value=data.improve||"";
 }
+
 function resetDay(){
  if(!confirm("Möchtest du die heutige Seite wirklich zurücksetzen?"))return;
+
  boxes.forEach(box=>box.checked=false);
+
  document.getElementById("prayers").value="0";
  document.getElementById("reflection").value="";
  document.getElementById("improve").value="";
- milestone50=false;milestone100=false;
+
+ milestone50=false;
+ milestone100=false;
+
  document.getElementById("asta").classList.remove("energized");
  document.getElementById("yuno").classList.remove("energized");
+
  speak("THE GRIMOIRE","„Ein neues Kapitel beginnt.“");
- update();playWind();showToast("THE PAGE HAS BEEN CLEARED");
+ update();
+ playWind();
+ showToast("THE PAGE HAS BEEN CLEARED");
 }
 
 loadDay();
 update();
 </script>
+
 </body>
 </html>
