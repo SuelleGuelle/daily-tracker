@@ -4,343 +4,350 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090d12">
-<title>DAILY. — Grimoire System</title>
+<meta name="theme-color" content="#21190f">
+<title>DAILY — The Grimoire</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=IM+Fell+English:ital@0;1&family=Uncial+Antiqua&display=swap');
 
 :root {
- --bg:#080c11;
- --panel:rgba(17,25,32,.88);
- --panel2:#17232b;
- --green:#7df5a4;
- --blue:#78c9ff;
- --text:#edf5f2;
- --muted:#87969e;
- --line:rgba(151,194,182,.15);
+ --paper:#dfc99d;
+ --paper-light:#eddbb6;
+ --ink:#302316;
+ --brown:#63452a;
+ --muted:#806c51;
+ --green:#315c37;
+ --blue:#355c78;
+ --line:rgba(78,51,27,.28);
 }
 * {box-sizing:border-box}
 body {
  margin:0;
- background:var(--bg);
- color:var(--text);
- font-family:'Rajdhani',sans-serif;
  min-height:100vh;
- overflow-x:hidden;
+ color:var(--ink);
+ font-family:'IM Fell English',serif;
+ background:
+ radial-gradient(ellipse at 50% 30%,#71583a 0%,#302419 65%,#140f0b 100%);
+ padding:30px 14px 60px;
 }
 body:before {
  content:"";
- position:fixed;inset:0;pointer-events:none;z-index:-2;
+ position:fixed;inset:0;pointer-events:none;z-index:5;
+ opacity:.12;
+ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+.book {
+ max-width:900px;
+ margin:auto;
+ position:relative;
+ padding:clamp(23px,5vw,58px);
  background:
- radial-gradient(ellipse at 12% 20%,rgba(0,255,110,.13),transparent 40%),
- radial-gradient(ellipse at 90% 25%,rgba(0,150,255,.15),transparent 42%),
- radial-gradient(ellipse at 50% 100%,rgba(0,255,160,.06),transparent 50%),
- linear-gradient(130deg,#080c11,#101720 55%,#080d13);
+ radial-gradient(ellipse at 10% 5%,rgba(255,255,255,.35),transparent 40%),
+ radial-gradient(ellipse at 90% 95%,rgba(98,54,23,.16),transparent 50%),
+ linear-gradient(110deg,#cbb58a,#e5d2a9 20%,#eadbb8 50%,#d7c095);
+ border:8px double #755333;
+ outline:2px solid #21180f;
+ box-shadow:0 20px 70px #080604, inset 0 0 55px rgba(89,52,21,.28);
+ overflow:hidden;
 }
-body:after {
+.book:before {
  content:"";
- position:fixed;inset:0;pointer-events:none;z-index:-1;
- opacity:.15;
- background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
- linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
- background-size:42px 42px;
-}
-.magic {
- position:fixed;
- width:360px;height:360px;border-radius:50%;
- border:1px solid rgba(125,245,164,.10);
- pointer-events:none;z-index:-1;
- animation:rotate 45s linear infinite;
-}
-.magic:before,.magic:after {
- content:"";position:absolute;inset:25px;border:1px dashed rgba(125,245,164,.15);border-radius:50%;
-}
-.magic:after {inset:65px;border:1px solid rgba(120,201,255,.12)}
-.magic.left {top:90px;left:-230px}
-.magic.right {top:240px;right:-240px;border-color:rgba(120,201,255,.15)}
-@keyframes rotate {to{transform:rotate(360deg)}}
-
-main {width:min(920px,100%);margin:auto;padding:28px 18px 70px}
-.topbar {display:flex;justify-content:space-between;align-items:center;margin-bottom:38px}
-.brand {font-family:'Orbitron',sans-serif;letter-spacing:5px;font-weight:800;font-size:15px}
-.brand span {color:var(--green)}
-.status {font-size:12px;letter-spacing:2px;color:var(--green)}
-.hero {position:relative;padding:26px 0 30px}
-.hero:after {
- content:"";
- position:absolute;right:2%;top:0;width:180px;height:180px;
- border:1px solid rgba(125,245,164,.09);border-radius:50%;
- box-shadow:0 0 65px rgba(0,255,130,.08),inset 0 0 45px rgba(0,255,130,.06);
+ position:absolute;inset:12px;
+ border:1px solid rgba(85,55,29,.45);
  pointer-events:none;
 }
-.eyebrow {color:var(--green);font-size:12px;letter-spacing:4px;font-weight:700}
-h1 {
- font-family:'Orbitron',sans-serif;
- font-size:clamp(42px,9vw,76px);
- line-height:1;margin:13px 0;
- letter-spacing:4px;
- text-shadow:0 0 30px rgba(125,245,164,.24);
+.book:after {
+ content:"";
+ position:absolute;left:50%;top:0;bottom:0;
+ width:1px;background:rgba(91,59,31,.08);
+ pointer-events:none;
 }
-h1 span {color:var(--green)}
-.subtitle {color:#a7b6bd;font-size:17px;letter-spacing:1px}
-.date {margin-top:24px;color:var(--muted);font-size:15px}
-.hero-quote {color:var(--green);font-size:13px;letter-spacing:2px;margin-top:12px}
+.corner {
+ position:absolute;width:38px;height:38px;
+ border-color:#79572f;border-style:solid;opacity:.7;
+}
+.tl {top:17px;left:17px;border-width:2px 0 0 2px}
+.tr {top:17px;right:17px;border-width:2px 2px 0 0}
+.bl {bottom:17px;left:17px;border-width:0 0 2px 2px}
+.br {bottom:17px;right:17px;border-width:0 2px 2px 0}
 
-.panel {
- background:var(--panel);
- border:1px solid var(--line);
- border-radius:17px;
- padding:22px;
- margin-bottom:17px;
- backdrop-filter:blur(12px);
- box-shadow:0 10px 40px rgba(0,0,0,.2);
+header {text-align:center;position:relative;padding:15px 0 27px}
+.seal {
+ font-family:'Uncial Antiqua',serif;
+ font-size:42px;color:#69462a;
+ text-shadow:1px 2px 0 rgba(255,255,255,.35);
 }
-.panel-title {
- font-family:'Orbitron',sans-serif;
- font-size:13px;letter-spacing:1.5px;
- margin:0 0 19px;
+.brand {
+ font-family:'Cinzel',serif;font-size:clamp(37px,8vw,66px);
+ font-weight:800;letter-spacing:7px;margin:5px 0;
 }
-.progress-head {display:flex;justify-content:space-between;align-items:center}
-.percent {font-family:'Orbitron',sans-serif;color:var(--green);font-size:25px}
-.progress-track {height:9px;background:#25323a;border-radius:20px;overflow:hidden;margin:17px 0 10px}
-.progress-fill {
- height:100%;width:0;border-radius:20px;
- background:linear-gradient(90deg,#2caa71,#9cffb9);
- box-shadow:0 0 15px rgba(125,245,164,.6);
- transition:width .5s ease;
-}
-.muted {font-size:13px;color:var(--muted)}
-.level-row {display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:18px}
-.level {font-family:'Orbitron',sans-serif;color:var(--blue);font-size:12px;letter-spacing:1px}
-.xp {color:var(--green);font-weight:700}
+.brand span {color:#315d3a}
+.subtitle {font-style:italic;font-size:18px;color:#634d34}
+.date {margin-top:17px;font-size:15px;color:#745b3b}
+.edition {font-family:'Cinzel',serif;font-size:10px;letter-spacing:3px;margin-top:12px;color:#79572f}
 
-.section-head {display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.section-icon {
- width:38px;height:38px;border-radius:11px;
- display:grid;place-items:center;
- background:rgba(125,245,164,.09);
- border:1px solid rgba(125,245,164,.18);
- font-size:18px;
+.divider {
+ display:flex;align-items:center;gap:12px;
+ color:#77532f;margin:18px 0;
 }
-.section-title {font-family:'Orbitron',sans-serif;font-size:13px;letter-spacing:1px}
-.section-sub {color:var(--muted);font-size:12px;margin-top:3px}
+.divider:before,.divider:after {
+ content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#79572f);
+}
+.divider:after {transform:scaleX(-1)}
+.divider span {font-family:'Uncial Antiqua',serif;font-size:17px}
+
+.chapter {
+ border:1px solid rgba(90,60,32,.36);
+ background:rgba(250,237,208,.32);
+ padding:20px;margin-bottom:17px;
+ box-shadow:inset 0 0 20px rgba(105,71,35,.07);
+ position:relative;
+}
+.chapter-title {
+ font-family:'Cinzel',serif;font-weight:700;
+ font-size:15px;letter-spacing:1.5px;
+ margin:0 0 5px;
+}
+.chapter-sub {font-size:14px;color:var(--muted);font-style:italic;margin-bottom:17px}
+.progress-head {display:flex;justify-content:space-between;align-items:center;gap:12px}
+.percent {font-family:'Cinzel',serif;font-size:27px;font-weight:700;color:var(--green)}
+.track {
+ height:10px;background:rgba(76,51,27,.18);
+ border:1px solid rgba(76,51,27,.35);
+ margin:13px 0;border-radius:2px;overflow:hidden;
+}
+.bar {
+ height:100%;width:0%;
+ background:linear-gradient(90deg,#284e30,#6b9b54);
+ box-shadow:0 0 10px rgba(49,92,55,.4);
+ transition:width .5s;
+}
+.level-row {display:flex;justify-content:space-between;gap:10px;font-size:13px}
+.level {font-family:'Cinzel',serif;color:#315c78;font-weight:bold}
+.xp {color:#315c37;font-weight:bold}
+
+.section-head {
+ display:flex;align-items:center;gap:13px;
+ border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:10px;
+}
+.icon {
+ font-size:25px;color:#6b4828;
+ width:38px;text-align:center;
+}
+.section-title {font-family:'Cinzel',serif;font-size:14px;font-weight:700;letter-spacing:1px}
+.section-sub {font-size:13px;color:var(--muted);font-style:italic;margin-top:3px}
+
 .task {
  display:flex;align-items:center;gap:13px;
- padding:13px 10px;border-bottom:1px solid var(--line);
- cursor:pointer;transition:.2s;
- border-radius:8px;
+ padding:12px 6px;border-bottom:1px dotted rgba(89,59,30,.25);
+ cursor:pointer;transition:background .2s;
 }
 .task:last-child {border-bottom:0}
-.task:hover {background:rgba(125,245,164,.045)}
+.task:hover {background:rgba(255,255,255,.16)}
 .task input {
- appearance:none;width:19px;height:19px;flex-shrink:0;
- border:1px solid #53656c;border-radius:5px;
- background:#111920;cursor:pointer;position:relative;
- transition:.2s;
+ appearance:none;width:20px;height:20px;flex-shrink:0;
+ border:1.5px solid #73502d;background:rgba(255,255,255,.18);
+ cursor:pointer;position:relative;transform:rotate(45deg);
 }
 .task input:checked {
- background:var(--green);border-color:var(--green);
- box-shadow:0 0 15px rgba(125,245,164,.45);
+ background:#315c37;border-color:#24472c;
+ box-shadow:0 0 9px rgba(49,92,55,.45);
 }
 .task input:checked:after {
- content:"✓";position:absolute;left:3px;top:-2px;
- color:#08120d;font-weight:bold;font-size:16px;
+ content:"✦";position:absolute;inset:0;
+ display:grid;place-items:center;
+ color:#f2e3bf;font-size:14px;transform:rotate(-45deg);
 }
 .task span {font-size:16px;transition:.2s}
-.task input:checked + span {color:#71827e;text-decoration:line-through}
+.task input:checked + span {color:#85745b;text-decoration:line-through}
 
 select,textarea {
- width:100%;background:#111a21;color:var(--text);
- border:1px solid var(--line);border-radius:10px;
- padding:13px;font:inherit;font-size:16px;outline:none;
+ width:100%;background:rgba(255,249,230,.48);
+ border:1px solid rgba(91,59,30,.45);
+ color:var(--ink);padding:12px;
+ font-family:'IM Fell English',serif;font-size:16px;
+ outline:none;border-radius:2px;
 }
-select:focus,textarea:focus {border-color:var(--green)}
-textarea {min-height:105px;resize:vertical}
-label.small {display:block;color:var(--muted);font-size:14px;margin:14px 0 8px}
+select:focus,textarea:focus {border-color:#315c37}
+textarea {min-height:100px;resize:vertical}
+.small {display:block;font-size:14px;color:var(--muted);margin:13px 0 7px}
 
 button {
- width:100%;border:0;border-radius:11px;padding:15px;
- font-family:'Orbitron',sans-serif;font-size:12px;
- font-weight:700;letter-spacing:1px;cursor:pointer;
- transition:transform .2s,box-shadow .2s;
+ width:100%;padding:15px;margin-top:10px;
+ border:1px solid #604325;
+ font-family:'Cinzel',serif;font-weight:700;
+ letter-spacing:1.5px;font-size:12px;
+ cursor:pointer;transition:.2s;
 }
-button:hover {transform:translateY(-2px)}
-.save {
- background:linear-gradient(100deg,#67e89b,#a4ffc0);
- color:#08150d;box-shadow:0 0 22px rgba(125,245,164,.17);
+button:hover {filter:brightness(1.12);transform:translateY(-2px)}
+.save {background:#315c37;color:#f2e5c4;box-shadow:0 4px 12px rgba(35,63,38,.22)}
+.reset,.sound {
+ background:rgba(89,58,29,.12);color:#513820;
 }
-.reset {margin-top:10px;background:#18232b;color:#b5c3c9;border:1px solid var(--line)}
-.sound-btn {
- width:auto;padding:9px 13px;background:#18232b;color:#aabdc4;
- border:1px solid var(--line);font-size:10px;
-}
-.reflection {margin-top:10px}
 .reflection textarea {margin-bottom:5px}
-.note {font-size:12px;color:var(--muted);line-height:1.6;margin-top:12px}
-footer {text-align:center;color:#63727a;font-size:12px;letter-spacing:2px;margin-top:36px}
-
+.note {font-size:12px;color:#79664b;line-height:1.6;margin-top:13px}
+footer {
+ text-align:center;margin-top:27px;
+ font-family:'Cinzel',serif;font-size:10px;
+ letter-spacing:2px;color:#80613e;
+}
 .toast {
- position:fixed;bottom:25px;left:50%;transform:translate(-50%,30px);
- background:#15251d;border:1px solid rgba(125,245,164,.4);
- color:var(--green);padding:13px 20px;border-radius:30px;
- opacity:0;transition:.3s;pointer-events:none;z-index:5;
- font-weight:700;letter-spacing:1px;
+ position:fixed;bottom:25px;left:50%;
+ transform:translate(-50%,25px);
+ opacity:0;pointer-events:none;z-index:10;
+ background:#29462e;color:#f3e5c4;
+ border:1px solid #c5aa70;padding:13px 22px;
+ font-family:'Cinzel',serif;font-size:12px;
+ box-shadow:0 5px 25px #120e09;
+ transition:.3s;text-align:center;
 }
 .toast.show {opacity:1;transform:translate(-50%,0)}
 
 @media(max-width:600px) {
- main {padding:20px 13px 50px}
- .hero {padding-top:18px}
- .hero:after {width:110px;height:110px;right:0;top:15px}
- .panel {padding:17px}
+ body {padding:10px 5px 30px}
+ .book {padding:27px 19px;border-width:5px}
+ .book:before {inset:7px}
+ .chapter {padding:15px}
  .task span {font-size:15px}
- .status {font-size:10px}
+ .brand {letter-spacing:4px}
 }
 </style>
 </head>
 
 <body>
-<div class="magic left"></div>
-<div class="magic right"></div>
-<div class="toast" id="toast">QUEST COMPLETED ✦</div>
+<div class="toast" id="toast">✦ QUEST COMPLETED ✦</div>
 
-<main>
-<header>
- <div class="topbar">
-  <div class="brand">DAILY<span>.</span></div>
-  <div class="status">✦ GRIMOIRE SYSTEM ONLINE</div>
- </div>
- <div class="hero">
-  <div class="eyebrow">YOUR PERSONAL LEVEL-UP JOURNEY</div>
-  <h1>RISE <span>UP.</span></h1>
-  <div class="subtitle">Become the strongest version of yourself.</div>
+<main class="book">
+ <div class="corner tl"></div><div class="corner tr"></div>
+ <div class="corner bl"></div><div class="corner br"></div>
+
+ <header>
+  <div class="seal">✥</div>
+  <div class="edition">THE BOOK OF DISCIPLINE</div>
+  <h1 class="brand">DAILY<span>.</span></h1>
+  <div class="subtitle">A journey of strength, knowledge and self-mastery.</div>
   <div class="date" id="today"></div>
-  <div class="hero-quote">NO ZERO DAYS. NO EXCUSES.</div>
- </div>
-</header>
+  <div class="divider"><span>✦</span></div>
+  <div class="edition">YOUR PERSONAL GRIMOIRE · VOL. I</div>
+ </header>
 
-<div class="panel">
- <div class="progress-head">
-  <div>
-   <div class="panel-title">DAILY QUEST PROGRESS</div>
-   <div class="muted" id="count">0 quests completed</div>
+ <section class="chapter">
+  <div class="progress-head">
+   <div>
+    <h2 class="chapter-title">THE DAILY QUEST</h2>
+    <div class="chapter-sub" id="count">0 Aufgaben abgeschlossen</div>
+   </div>
+   <div class="percent" id="percent">0%</div>
   </div>
-  <div class="percent" id="percent">0%</div>
+  <div class="track"><div class="bar" id="bar"></div></div>
+  <div class="level-row">
+   <div class="level" id="level">LEVEL I · BEGINNER</div>
+   <div class="xp" id="xp">0 XP</div>
+  </div>
+  <div class="note" id="nextLevel">Jede erledigte Aufgabe bringt dich näher an dein nächstes Level.</div>
+ </section>
+
+ <div id="sections"></div>
+
+ <section class="chapter">
+  <div class="section-head">
+   <div class="icon">✥</div>
+   <div>
+    <div class="section-title">SPIRITUAL DISCIPLINE</div>
+    <div class="section-sub">Strength begins within.</div>
+   </div>
+  </div>
+  <label class="small" for="prayers">Gebete heute</label>
+  <select id="prayers">
+   <option value="0">0 von 5</option>
+   <option value="1">1 von 5</option>
+   <option value="2">2 von 5</option>
+   <option value="3">3 von 5</option>
+   <option value="4">4 von 5</option>
+   <option value="5">5 von 5</option>
+  </select>
+ </section>
+
+ <section class="chapter">
+  <div class="section-head">
+   <div class="icon">⚔</div>
+   <div>
+    <div class="section-title">THE TRIAL OF SELF-CONTROL</div>
+    <div class="section-sub">Master yourself before anything else.</div>
+   </div>
+  </div>
+  <label class="task"><input type="checkbox" class="taskbox"><span>No Goon – heute konsequent geblieben</span></label>
+  <label class="task"><input type="checkbox" class="taskbox"><span>Meine Impulse bewusst kontrolliert</span></label>
+ </section>
+
+ <section class="chapter reflection">
+  <div class="section-head">
+   <div class="icon">📜</div>
+   <div>
+    <div class="section-title">THE EVENING CHRONICLE</div>
+    <div class="section-sub">Write the story of your day.</div>
+   </div>
+  </div>
+  <label class="small" for="reflection">Worauf bin ich heute stolz?</label>
+  <textarea id="reflection" placeholder="Schreibe deine heutigen Erfolge nieder..."></textarea>
+  <label class="small" for="improve">Was kann ich morgen besser machen?</label>
+  <textarea id="improve" placeholder="Welche Lektion nehme ich aus diesem Tag mit?"></textarea>
+ </section>
+
+ <div class="divider"><span>✥</span></div>
+
+ <button class="save" onclick="saveDay()">✦ SEAL TODAY'S PROGRESS ✦</button>
+ <button class="sound" id="soundToggle" onclick="toggleSound()">SOUND EFFECTS: ON</button>
+ <button class="reset" onclick="resetDay()">RESET TODAY'S QUESTS</button>
+
+ <div class="note" id="status">
+  Dein Grimoire speichert deine Einträge lokal auf diesem Gerät.
+  Die Synchronisierung zwischen Geräten wird separat eingerichtet.
  </div>
- <div class="progress-track"><div class="progress-fill" id="bar"></div></div>
- <div class="level-row">
-  <div class="level" id="level">LEVEL 01 · BEGINNER</div>
-  <div class="xp" id="xp">0 XP</div>
- </div>
- <div class="muted" id="nextLevel" style="margin-top:9px">Complete quests to gain experience.</div>
-</div>
 
-<div id="sections"></div>
-
-<div class="panel">
- <div class="section-head">
-  <div class="section-icon">🙏</div>
-  <div><div class="section-title">SPIRITUAL DISCIPLINE</div><div class="section-sub">Consistency starts within.</div></div>
- </div>
- <label class="small" for="prayers">Gebete heute</label>
- <select id="prayers">
-  <option value="0">0 von 5</option>
-  <option value="1">1 von 5</option>
-  <option value="2">2 von 5</option>
-  <option value="3">3 von 5</option>
-  <option value="4">4 von 5</option>
-  <option value="5">5 von 5</option>
- </select>
-</div>
-
-<div class="panel">
- <div class="section-head">
-  <div class="section-icon">⚔️</div>
-  <div><div class="section-title">SELF CONTROL</div><div class="section-sub">Master yourself, master your future.</div></div>
- </div>
- <label class="task"><input type="checkbox" class="taskbox"><span>No Goon – heute konsequent geblieben</span></label>
- <label class="task"><input type="checkbox" class="taskbox"><span>Meine Impulse bewusst kontrolliert</span></label>
-</div>
-
-<div class="panel reflection">
- <div class="section-head">
-  <div class="section-icon">📜</div>
-  <div><div class="section-title">DAILY REFLECTION</div><div class="section-sub">Every day is a new chapter.</div></div>
- </div>
- <label class="small" for="reflection">Worauf bin ich heute stolz?</label>
- <textarea id="reflection" placeholder="Was lief heute gut? Was hast du geschafft?"></textarea>
- <label class="small" for="improve">Was kann ich morgen besser machen?</label>
- <textarea id="improve" placeholder="Sei ehrlich zu dir selbst..."></textarea>
-</div>
-
-<button class="save" onclick="saveDay()">✦ SAVE TODAY'S PROGRESS ✦</button>
-<button class="reset" onclick="resetDay()">RESET DAILY QUESTS</button>
-<button class="reset" id="soundToggle" onclick="toggleSound()">SOUND: ON</button>
-
-<div class="note" id="status">
- Deine Fortschritte werden lokal in diesem Browser gespeichert.
- Die Synchronisierung zwischen Geräten richten wir separat ein.
-</div>
-
-<footer>DAILY. · YOUR STORY. YOUR POWER. YOUR GRIMOIRE.</footer>
+ <footer>✦ DAILY · YOUR STORY IS STILL BEING WRITTEN ✦</footer>
 </main>
 
 <script>
-const groups = [
- {
-  icon:"⚡",title:"BODY & FITNESS",sub:"Build your physical strength.",
-  tasks:[
-   "Fußball, Sport oder Bewegung absolviert",
-   "Krafttraining absolviert (wenn geplant)",
-   "Ausreichend Protein und ausgewogen gegessen",
-   "Genug Wasser getrunken"
-  ]
- },
- {
-  icon:"✧",title:"APPEARANCE & CARE",sub:"Take care of yourself.",
-  tasks:[
-   "Morgendliche Skincare",
-   "Abendliche Skincare",
-   "Hygiene, Haare und gepflegtes Auftreten"
-  ]
- },
- {
-  icon:"📖",title:"MIND & KNOWLEDGE",sub:"Knowledge is power.",
-  tasks:[
-   "Ein Buch gelesen oder etwas Neues gelernt",
-   "Handy bewusst genutzt und unnötige Zeit reduziert",
-   "Etwas Produktives für meine Zukunft getan"
-  ]
- },
- {
-  icon:"♜",title:"MENTAL STRENGTH",sub:"Train your mind.",
-  tasks:[
-   "Meine Gedanken sortiert und reflektiert",
-   "Mir bewusst Zeit für Erholung genommen",
-   "Auf ausreichend Schlaf geachtet"
-  ]
- },
- {
-  icon:"◈",title:"FINANCES & FREEDOM",sub:"Build your independence.",
-  tasks:[
-   "Geld verdient, gespart oder Finanzen kontrolliert",
-   "Einen Schritt in Richtung Auto oder Unabhängigkeit gemacht"
-  ]
- }
+const groups=[
+ {icon:"⚔",title:"BODY & FITNESS",sub:"Forge your physical strength.",tasks:[
+  "Fußball, Sport oder Bewegung absolviert",
+  "Krafttraining absolviert (wenn geplant)",
+  "Ausreichend Protein und ausgewogen gegessen",
+  "Genug Wasser getrunken"
+ ]},
+ {icon:"✧",title:"APPEARANCE & CARE",sub:"Respect the body you live in.",tasks:[
+  "Morgendliche Skincare",
+  "Abendliche Skincare",
+  "Hygiene, Haare und gepflegtes Auftreten"
+ ]},
+ {icon:"📖",title:"MIND & KNOWLEDGE",sub:"Knowledge is a weapon.",tasks:[
+  "Ein Buch gelesen oder etwas Neues gelernt",
+  "Handy bewusst genutzt und unnötige Zeit reduziert",
+  "Etwas Produktives für meine Zukunft getan"
+ ]},
+ {icon:"♜",title:"MENTAL STRENGTH",sub:"A strong mind never stops growing.",tasks:[
+  "Meine Gedanken sortiert und reflektiert",
+  "Mir bewusst Zeit für Erholung genommen",
+  "Auf ausreichend Schlaf geachtet"
+ ]},
+ {icon:"◈",title:"FINANCES & FREEDOM",sub:"Build your own independence.",tasks:[
+  "Geld verdient, gespart oder Finanzen kontrolliert",
+  "Einen Schritt in Richtung Auto oder Unabhängigkeit gemacht"
+ ]}
 ];
 
 const sections=document.getElementById("sections");
 
-groups.forEach((group,index)=>{
- const panel=document.createElement("section");
- panel.className="panel";
+groups.forEach(group=>{
+ const section=document.createElement("section");
+ section.className="chapter";
  const head=document.createElement("div");
  head.className="section-head";
- head.innerHTML=`<div class="section-icon">${group.icon}</div>
+ head.innerHTML=`<div class="icon">${group.icon}</div>
  <div><div class="section-title">${group.title}</div>
  <div class="section-sub">${group.sub}</div></div>`;
- panel.appendChild(head);
+ section.appendChild(head);
  group.tasks.forEach(task=>{
   const label=document.createElement("label");
   label.className="task";
@@ -350,9 +357,9 @@ groups.forEach((group,index)=>{
   const span=document.createElement("span");
   span.textContent=task;
   label.append(input,span);
-  panel.appendChild(label);
+  section.appendChild(label);
  });
- sections.appendChild(panel);
+ sections.appendChild(section);
 });
 
 const boxes=[...document.querySelectorAll(".taskbox")];
@@ -366,32 +373,85 @@ document.getElementById("today").textContent=
 let soundOn=true;
 let audioContext=null;
 
-function playSound(freq=520,duration=.09){
+function audio(){
+ if(!audioContext) audioContext=new (window.AudioContext||window.webkitAudioContext)();
+ if(audioContext.state==="suspended")audioContext.resume();
+ return audioContext;
+}
+
+// Short synthetic sword / magic sounds generated in the browser.
+function playSword(){
  if(!soundOn)return;
  try{
-  audioContext=audioContext||new (window.AudioContext||window.webkitAudioContext)();
-  if(audioContext.state==="suspended")audioContext.resume();
-  const osc=audioContext.createOscillator();
-  const gain=audioContext.createGain();
-  osc.type="sine";
-  osc.frequency.setValueAtTime(freq,audioContext.currentTime);
-  gain.gain.setValueAtTime(.055,audioContext.currentTime);
-  gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);
-  osc.connect(gain);gain.connect(audioContext.destination);
-  osc.start();osc.stop(audioContext.currentTime+duration);
+  const ctx=audio();
+  const length=.24;
+  const buffer=ctx.createBuffer(1,ctx.sampleRate*length,ctx.sampleRate);
+  const channel=buffer.getChannelData(0);
+  for(let i=0;i<channel.length;i++){
+   const fade=1-i/channel.length;
+   channel[i]=(Math.random()*2-1)*fade*fade;
+  }
+  const noise=ctx.createBufferSource();
+  noise.buffer=buffer;
+  const filter=ctx.createBiquadFilter();
+  filter.type="bandpass";
+  filter.frequency.setValueAtTime(2400,ctx.currentTime);
+  filter.frequency.exponentialRampToValueAtTime(450,ctx.currentTime+.22);
+  const gain=ctx.createGain();
+  gain.gain.setValueAtTime(.32,ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.24);
+  noise.connect(filter);filter.connect(gain);gain.connect(ctx.destination);
+  noise.start();
  }catch(e){}
 }
+
+function playWind(){
+ if(!soundOn)return;
+ try{
+  const ctx=audio();
+  const osc=ctx.createOscillator();
+  const gain=ctx.createGain();
+  osc.type="sine";
+  osc.frequency.setValueAtTime(600,ctx.currentTime);
+  osc.frequency.exponentialRampToValueAtTime(180,ctx.currentTime+.3);
+  gain.gain.setValueAtTime(.12,ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.3);
+  osc.connect(gain);gain.connect(ctx.destination);
+  osc.start();osc.stop(ctx.currentTime+.31);
+ }catch(e){}
+}
+
+function playMagic(){
+ if(!soundOn)return;
+ try{
+  const ctx=audio();
+  [440,660,880].forEach((freq,i)=>{
+   const osc=ctx.createOscillator();
+   const gain=ctx.createGain();
+   osc.type="sine";
+   osc.frequency.value=freq;
+   gain.gain.setValueAtTime(.001,ctx.currentTime+i*.09);
+   gain.gain.linearRampToValueAtTime(.11,ctx.currentTime+i*.09+.04);
+   gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+i*.09+.45);
+   osc.connect(gain);gain.connect(ctx.destination);
+   osc.start(ctx.currentTime+i*.09);
+   osc.stop(ctx.currentTime+i*.09+.46);
+  });
+ }catch(e){}
+}
+
 function toggleSound(){
  soundOn=!soundOn;
- document.getElementById("soundToggle").textContent="SOUND: "+(soundOn?"ON":"OFF");
- if(soundOn)playSound(700,.12);
+ document.getElementById("soundToggle").textContent=
+  "SOUND EFFECTS: "+(soundOn?"ON":"OFF");
+ if(soundOn)playMagic();
 }
 
 function showToast(message){
  const toast=document.getElementById("toast");
  toast.textContent=message;
  toast.classList.add("show");
- setTimeout(()=>toast.classList.remove("show"),1500);
+ setTimeout(()=>toast.classList.remove("show"),1700);
 }
 
 function update(){
@@ -400,18 +460,25 @@ function update(){
  const xp=done*25;
  const level=Math.floor(xp/100)+1;
  const next=level*100-xp;
+ const names=["BEGINNER","APPRENTICE","WARRIOR","KNIGHT","ELITE","MASTER"];
+ const rank=names[Math.min(level-1,names.length-1)];
  document.getElementById("percent").textContent=percent+"%";
  document.getElementById("bar").style.width=percent+"%";
- document.getElementById("count").textContent=done+" von "+total+" Quests erledigt";
+ document.getElementById("count").textContent=done+" von "+total+" Aufgaben abgeschlossen";
  document.getElementById("xp").textContent=xp+" XP";
- document.getElementById("level").textContent="LEVEL "+String(level).padStart(2,"0")+" · "+(level>=10?"ELITE":level>=5?"WARRIOR":level>=3?"RISING": "BEGINNER");
+ document.getElementById("level").textContent="LEVEL "+String(level).padStart(2,"0")+" · "+rank;
  document.getElementById("nextLevel").textContent=next+" XP bis zum nächsten Level";
 }
 
 boxes.forEach(box=>{
  box.addEventListener("change",()=>{
-  playSound(box.checked?720:330,.10);
-  if(box.checked)showToast("QUEST COMPLETED ✦");
+  if(box.checked){
+   playSword();
+   showToast("⚔ QUEST COMPLETED");
+  }else{
+   playWind();
+   showToast("✧ QUEST RELEASED");
+  }
   update();
  });
 });
@@ -426,17 +493,17 @@ function saveDay(){
  const all=JSON.parse(localStorage.getItem("dailyEntries")||"{}");
  all[dateKey]=data;
  localStorage.setItem("dailyEntries",JSON.stringify(all));
- document.getElementById("status").textContent="✦ Dein Fortschritt wurde auf diesem Gerät gespeichert.";
- playSound(650,.12);
- setTimeout(()=>playSound(850,.18),130);
- showToast("PROGRESS SAVED ✦");
+ document.getElementById("status").textContent=
+  "✦ Dein heutiger Eintrag wurde in deinem Browser versiegelt.";
+ playMagic();
+ showToast("✦ GRIMOIRE SEALED ✦");
 }
 
 function loadDay(){
  const all=JSON.parse(localStorage.getItem("dailyEntries")||"{}");
  const data=all[dateKey];
  if(!data)return;
- boxes.forEach((b,i)=>b.checked=!!data.tasks[i]);
+ boxes.forEach((box,i)=>box.checked=!!data.tasks[i]);
  document.getElementById("prayers").value=data.prayers||"0";
  document.getElementById("reflection").value=data.reflection||"";
  document.getElementById("improve").value=data.improve||"";
@@ -444,13 +511,14 @@ function loadDay(){
 }
 
 function resetDay(){
- if(!confirm("Möchtest du deine heutige Checkliste wirklich zurücksetzen?"))return;
- boxes.forEach(b=>b.checked=false);
+ if(!confirm("Möchtest du die heutige Seite wirklich zurücksetzen?"))return;
+ boxes.forEach(box=>box.checked=false);
  document.getElementById("prayers").value="0";
  document.getElementById("reflection").value="";
  document.getElementById("improve").value="";
  update();
- showToast("QUESTS RESET");
+ playWind();
+ showToast("THE PAGE HAS BEEN CLEARED");
 }
 
 loadDay();
