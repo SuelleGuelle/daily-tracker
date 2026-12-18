@@ -28,6 +28,7 @@ body{
  font-family:'IM Fell English',serif;
  background:
  radial-gradient(ellipse at center,#766044,#2b1d12 75%,#100b07);
+ overflow-x:hidden;
 }
 
 body:before{
@@ -40,10 +41,24 @@ body:before{
  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* DAS ALTE GRIMOIRE */
+/* GESAMTANORDNUNG */
+
+.stage{
+ width:100%;
+ max-width:1900px;
+ margin:0 auto;
+ display:grid;
+ grid-template-columns:minmax(150px,1fr) minmax(0,1250px) minmax(150px,1fr);
+ grid-template-areas:"asta book yuno";
+ align-items:stretch;
+ gap:0;
+ position:relative;
+}
 
 .book{
- max-width:1250px;
+ grid-area:book;
+ width:100%;
+ min-width:0;
  margin:auto;
  position:relative;
  overflow:hidden;
@@ -97,6 +112,141 @@ body:before{
 .tr{top:17px;right:17px;border-left:0;border-bottom:0}
 .bl{bottom:17px;left:17px;border-right:0;border-top:0}
 .br{bottom:17px;right:17px;border-left:0;border-top:0}
+
+/* ASTA UND YUNO - GROSSE SEITENFIGUREN */
+
+.side-hero{
+ position:relative;
+ min-width:0;
+ min-height:100%;
+ display:flex;
+ justify-content:center;
+ align-items:start;
+}
+
+.side-hero.asta-side{
+ grid-area:asta;
+}
+
+.side-hero.yuno-side{
+ grid-area:yuno;
+}
+
+.hero-sticky{
+ position:sticky;
+ top:5vh;
+ width:100%;
+ height:88vh;
+ min-height:580px;
+ max-height:1050px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+
+.hero{
+ position:relative;
+ width:100%;
+ height:100%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+}
+
+.hero img{
+ display:block;
+ width:100%;
+ height:100%;
+ max-width:100%;
+ max-height:100%;
+ object-fit:contain;
+ object-position:center bottom;
+ cursor:pointer;
+ animation:float 4s ease-in-out infinite;
+ transition:filter .4s,transform .4s;
+ filter:drop-shadow(0 15px 15px #080503aa);
+}
+
+.hero.yuno img{
+ animation-delay:-2s;
+}
+
+.hero img:hover{
+ transform:scale(1.035) translateY(-8px);
+}
+
+.hero:before{
+ content:"";
+ position:absolute;
+ width:90%;
+ height:65%;
+ bottom:8%;
+ left:5%;
+ border-radius:50%;
+ filter:blur(42px);
+ opacity:.34;
+ z-index:-1;
+ pointer-events:none;
+}
+
+.hero.asta:before{
+ background:radial-gradient(ellipse,#d13d1d,#8c2715 45%,transparent 75%);
+}
+
+.hero.yuno:before{
+ background:radial-gradient(ellipse,#5bbd70,#247a45 45%,transparent 75%);
+}
+
+.hero.asta img{
+ filter:drop-shadow(0 0 12px #b33a2055) drop-shadow(0 15px 15px #080503aa);
+}
+
+.hero.yuno img{
+ filter:drop-shadow(0 0 12px #5caa6555) drop-shadow(0 15px 15px #080503aa);
+}
+
+.hero.energized img{
+ filter:
+ drop-shadow(0 0 25px #ed4929)
+ drop-shadow(0 0 55px #c93420aa)
+ drop-shadow(0 15px 15px #080503aa);
+}
+
+.hero.yuno.energized img{
+ filter:
+ drop-shadow(0 0 25px #78e58b)
+ drop-shadow(0 0 55px #3aab65aa)
+ drop-shadow(0 15px 15px #080503aa);
+}
+
+.hero-name{
+ position:absolute;
+ bottom:2%;
+ left:0;
+ right:0;
+ font-family:'Cinzel';
+ font-weight:bold;
+ font-size:clamp(10px,1vw,15px);
+ letter-spacing:3px;
+ color:#e4c78f;
+ text-shadow:0 2px 5px #160d06,0 0 12px #000;
+ white-space:nowrap;
+}
+
+@keyframes float{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-16px)}
+}
+
+@keyframes auraPulse{
+ 0%,100%{opacity:.22;transform:scale(.94)}
+ 50%{opacity:.48;transform:scale(1.08)}
+}
+
+.hero:before{
+ animation:auraPulse 4s ease-in-out infinite;
+}
 
 /* KOPFBEREICH */
 
@@ -158,108 +308,20 @@ header{
 
 .divider:after{transform:scaleX(-1)}
 
-/* ASTA UND YUNO */
-
-.heroes{
- position:relative;
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:15px;
- align-items:end;
- width:100%;
- height:420px;
- margin:0 auto 25px;
- max-width:1000px;
- z-index:3;
-}
-
-.hero{
- position:relative;
- min-height:0;
- height:380px;
- display:flex;
- align-items:flex-end;
- justify-content:center;
- text-align:center;
-}
-
-.hero img{
- max-height:365px;
- max-width:100%;
- width:auto;
- object-fit:contain;
- filter:drop-shadow(0 12px 12px #29180b99);
- animation:float 4s ease-in-out infinite;
- transition:transform .35s,filter .35s;
- cursor:pointer;
-}
-
-.hero.yuno img{animation-delay:-2s}
-
-.hero img:hover{
- transform:scale(1.06) translateY(-8px);
-}
-
-@keyframes float{
- 0%,100%{transform:translateY(0)}
- 50%{transform:translateY(-13px)}
-}
-
-.hero.asta:before,.hero.yuno:before{
- content:"";
- position:absolute;
- width:75%;
- height:65%;
- bottom:20px;
- left:12%;
- border-radius:50%;
- filter:blur(28px);
- opacity:.28;
- z-index:-1;
-}
-
-.hero.asta:before{background:#a8321e}
-.hero.yuno:before{background:#3a9d55}
-
-.hero.asta img{
- filter:drop-shadow(0 12px 12px #29180b99);
-}
-
-.hero.yuno img{
- filter:drop-shadow(0 12px 12px #29180b99);
-}
-
-.hero.energized img{
- filter:drop-shadow(0 0 18px #b33a20) drop-shadow(0 10px 9px #24170c88);
-}
-
-.hero.yuno.energized img{
- filter:drop-shadow(0 0 20px #5caa65) drop-shadow(0 10px 9px #24170c88);
-}
-
-.hero-name{
- position:absolute;
- bottom:-2px;
- left:0;
- right:0;
- font-family:'Cinzel';
- font-weight:bold;
- font-size:14px;
- letter-spacing:4px;
- color:#5b351d;
- text-shadow:0 1px #f4e1b9;
-}
+/* DIALOG */
 
 .hero-dialogue{
- grid-column:1/-1;
  text-align:center;
  min-height:58px;
  padding:12px 16px;
+ margin:0 0 25px;
  border:1px solid #815b3280;
  background:#f0dfb788;
  font-style:italic;
  font-size:17px;
  box-shadow:inset 0 0 14px #65432122;
+ position:relative;
+ z-index:3;
 }
 
 .hero-dialogue strong{
@@ -535,10 +597,62 @@ footer{
  100%{filter:brightness(1)}
 }
 
-/* MOBILE */
+/* MITTLERE BILDSCHIRME */
 
-@media(max-width:600px){
+@media(max-width:1050px){
+ body{padding:16px 8px 40px}
+
+ .stage{
+  grid-template-columns:115px minmax(0,1fr) 115px;
+ }
+
+ .hero-sticky{
+  height:75vh;
+  min-height:460px;
+ }
+
+ .book{
+  padding:28px 22px;
+ }
+}
+
+/* HANDY */
+
+@media(max-width:650px){
  body{padding:8px 4px 30px}
+
+ .stage{
+  grid-template-columns:1fr 1fr;
+  grid-template-areas:
+   "asta yuno"
+   "book book";
+  gap:0 8px;
+  align-items:start;
+ }
+
+ .side-hero{
+  min-height:0;
+  height:230px;
+  align-items:center;
+ }
+
+ .hero-sticky{
+  position:relative;
+  top:auto;
+  height:225px;
+  min-height:0;
+  max-height:225px;
+ }
+
+ .hero-name{
+  font-size:10px;
+  letter-spacing:2px;
+  bottom:0;
+ }
+
+ .hero img{
+  max-height:215px;
+ }
 
  .book{
   padding:24px 14px;
@@ -547,26 +661,11 @@ footer{
 
  .chapter{padding:14px}
 
- .hero{height:210px}
-
- .hero img{max-height:195px}
-
- .hero-name{
-  font-size:11px;
-  letter-spacing:2px;
- }
-
  .task span{font-size:15px}
 
  .brand{letter-spacing:4px}
 
  .book:after{opacity:.3}
-
- .heroes{
-  height:auto;
-  gap:5px;
-  margin-bottom:20px;
- }
 
  .hero-dialogue{
   min-height:58px;
@@ -574,11 +673,31 @@ footer{
  }
 }
 
+@media(prefers-reduced-motion:reduce){
+ .hero img,.hero:before{animation:none}
+}
 </style>
 </head>
 
 <body>
 <div class="toast" id="toast">✦ QUEST COMPLETED ✦</div>
+
+<div class="stage">
+
+<!-- ASTA LINKS -->
+
+<aside class="side-hero asta-side">
+ <div class="hero-sticky">
+  <div class="hero asta" id="asta">
+   <img src="https://bclover.jp/assets/img/character/full/main/asta.png"
+        alt="Asta aus Black Clover"
+        onerror="this.style.display='none'">
+   <div class="hero-name">ASTA · ANTI MAGIC</div>
+  </div>
+ </div>
+</aside>
+
+<!-- DAS GRIMOIRE IN DER MITTE -->
 
 <main class="book">
 <div class="corner tl"></div>
@@ -596,25 +715,9 @@ footer{
  <div class="edition">YOUR PERSONAL GRIMOIRE · VOL. II</div>
 </header>
 
-<div class="heroes">
- <div class="hero asta" id="asta">
-  <img src="https://bclover.jp/assets/img/character/full/main/asta.png"
-       alt="Asta aus Black Clover"
-       onerror="this.style.display='none'">
-  <div class="hero-name">ASTA · ANTI MAGIC</div>
- </div>
-
- <div class="hero yuno" id="yuno">
-  <img src="https://www.bclover.jp/assets/img/character/full/main/yuno.png"
-       alt="Yuno aus Black Clover"
-       onerror="this.style.display='none'">
-  <div class="hero-name">YUNO · WIND MAGIC</div>
- </div>
-
- <div class="hero-dialogue" id="dialogue">
-  <strong>THE RIVALRY OF TWO MAGES</strong>
-  „Jeder Tag ist eine neue Chance, stärker zu werden.“
- </div>
+<div class="hero-dialogue" id="dialogue">
+ <strong>THE RIVALRY OF TWO MAGES</strong>
+ „Jeder Tag ist eine neue Chance, stärker zu werden.“
 </div>
 
 <section class="chapter">
@@ -712,6 +815,21 @@ footer{
 <footer>✦ DAILY · YOUR STORY IS STILL BEING WRITTEN ✦</footer>
 </main>
 
+<!-- YUNO RECHTS -->
+
+<aside class="side-hero yuno-side">
+ <div class="hero-sticky">
+  <div class="hero yuno" id="yuno">
+   <img src="https://www.bclover.jp/assets/img/character/full/main/yuno.png"
+        alt="Yuno aus Black Clover"
+        onerror="this.style.display='none'">
+   <div class="hero-name">YUNO · WIND MAGIC</div>
+  </div>
+ </div>
+</aside>
+
+</div>
+
 <script>
 const groups=[
  {
@@ -802,7 +920,7 @@ groups.forEach(group=>{
 });
 
 const boxes=[...document.querySelectorAll(".taskbox")];
-const total=boxes.length+2;
+const total=boxes.length;
 
 const today=new Date();
 const dateKey=
